@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Praia Limpa</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: #f4f9f4;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #198754, #20c997);
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .hero-banner {
+        height: 100vh;
+        background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+        url("/banner.webp") center/cover no-repeat !important;
+    }
+
+    .card {
+      border-radius: 15px;
+    }
+
+    footer {
+      background: #198754;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero-banner d-flex align-items-center">
+  <div class="container text-center text-white">
+    <h1 class="display-5 fw-bold">🌱 Praia Limpa</h1>
+    <p class="lead">Pequenas atitudes evitam grandes impactos ambientais</p>
+    
+    <a href="#checklist" class="btn btn-success mt-3">
+      Começar Checklist
+    </a>
+  </div>
+</section>
+
+<div class="container my-5" id="checklist">
+
+  <!-- CHECKLIST -->
+  <div class="card shadow p-4 mb-5">
+    <h3 class="mb-3 text-center">Checklist Sustentável</h3>
+
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" value="10">
+      <label class="form-check-label">Levei minha sacola reutilizável</label>
+    </div>
+
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" value="10">
+      <label class="form-check-label">Evitei plástico descartável</label>
+    </div>
+
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" value="10">
+      <label class="form-check-label">Não usei canudos plásticos</label>
+    </div>
+
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" value="20">
+      <label class="form-check-label">Recolhi meu lixo</label>
+    </div>
+
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" value="20">
+      <label class="form-check-label">Não joguei bituca de cigarro</label>
+    </div>
+
+    <button onclick="calcular()" class="btn btn-success w-100 mt-4">
+      Finalizar Checklist
+    </button>
+
+    <div id="resultado" class="text-center mt-4"></div>
+  </div>
+
+  <!-- EDUCAÇÃO -->
+  <h2 class="text-center mb-4">⚠️ Por que isso é importante?</h2>
+
+  <div class="row g-4">
+
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="card shadow h-100">
+        <div class="card-body">
+          <h5>🌊 Poluição da Água</h5>
+          <p>
+            O lixo deixado em praias e rios pode atingir a água, prejudicando a vida aquática
+            e contaminando recursos essenciais para todos.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="card shadow h-100">
+        <div class="card-body">
+          <h5>🚬 Bituca de Cigarro</h5>
+          <p>
+            Bitucas liberam substâncias tóxicas e podem permanecer no ambiente por anos,
+            sendo perigosas para animais e para o solo.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="card shadow h-100">
+        <div class="card-body">
+          <h5>🧴 Plástico</h5>
+          <p>
+            O plástico demora séculos para se decompor e se transforma em microplásticos,
+            afetando toda a cadeia alimentar.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SOBRE -->
+  <div class="card shadow p-4 mt-5">
+    <h4>Sobre o Projeto</h4>
+    <p>
+      Este projeto tem como objetivo conscientizar a população sobre a importância da preservação
+      ambiental em praias, rios e áreas naturais. Através de um checklist interativo, busca incentivar
+      práticas sustentáveis e reduzir o impacto do lixo no meio ambiente.
+    </p>
+
+    <p><strong>ODS relacionados:</strong></p>
+    <ul>
+      <li>ODS 14 – Vida na Água</li>
+      <li>ODS 12 – Consumo Responsável</li>
+      <li>ODS 15 – Vida Terrestre</li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  Projeto de Extensão - ADS 🌱
+</footer>
+
+<!-- SCRIPT -->
+<script>
+function calcular() {
+  let total = 0;
+
+  document.querySelectorAll('input:checked').forEach(item => {
+    total += parseInt(item.value);
+  });
+
+  let mensagem = "";
+
+  if (total >= 50) {
+    mensagem = "🌟 Excelente! Você ajudou muito o meio ambiente!";
+  } else if (total >= 30) {
+    mensagem = "👏 Muito bom! Continue assim!";
+  } else {
+    mensagem = "⚠️ Dá pra melhorar! Pequenas atitudes fazem diferença.";
+  }
+
+  document.getElementById("resultado").innerHTML =
+    `<h4>${mensagem}</h4><p>Pontuação: ${total}</p>
+     <p>Cada atitude contribui para reduzir a poluição dos nossos rios e praias.</p>`;
+}
+</script>
+
+</body>
+</html>
